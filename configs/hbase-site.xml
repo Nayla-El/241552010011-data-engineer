@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<configuration>
+  <property>
+    <name>hbase.zookeeper.quorum</name>
+    <value>zk1.example.com,zk2.example.com,zk3.example.com</value>
+  </property>
+
+  <property>
+    <name>hbase.zookeeper.property.clientPort</name>
+    <value>2181</value>
+  </property>
+
+  <property>
+    <name>zookeeper.znode.parent</name>
+    <value>/hbase</value>
+  </property>
+
+  <!-- Optional tuning -->
+  <property>
+    <name>hbase.client.operation.timeout</name>
+    <value>60000</value>
+  </property>
+
+  <property>
+    <name>hbase.client.scanner.timeout.period</name>
+    <value>60000</value>
+  </property>
+</configuration>

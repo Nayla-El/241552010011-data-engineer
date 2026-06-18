@@ -1,0 +1,42 @@
+# HBase Table Definition for Fraud Detection
+
+create 'fraud:transactions',
+  {NAME => 'cf_core', VERSIONS => 1, COMPRESSION => 'SNAPPY'},
+  {NAME => 'cf_features', VERSIONS => 1, COMPRESSION => 'SNAPPY'}
+
+# Row key design:
+#   <user_id>#<event_time_iso8601>
+# Example:
+#   user123#2026-06-16T10:15:23Z
+
+# Column families and qualifiers:
+
+# cf_core:
+#   cf_core:transaction_id   (string)
+#   cf_core:user_id          (string)
+#   cf_core:event_time       (string / ISO-8601)
+#   cf_core:amount           (double)
+#   cf_core:country          (string)
+#   cf_core:device_id        (string)
+#   cf_core:label            (string: "fraud" / "non_fraud")
+
+# cf_features:
+#   cf_features:total_amount_5m   (double)
+#   cf_features:tx_count_5m       (long)
+#   cf_features:velocity_score    (double)
+#   cf_features:geo_score         (double)
+#   cf_features:model_score       (double)
+#   cf_features:version           (string)  # model version
+
+# Recommended HBase shell commands:
+
+# 1. Create table
+# create 'fraud:transactions',
+#   {NAME => 'cf_core', VERSIONS => 1, COMPRESSION => 'SNAPPY'},
+#   {NAME => 'cf_features', VERSIONS => 1, COMPRESSION => 'SNAPPY'}
+
+# 2. Describe table
+# describe 'fraud:transactions'
+
+# 3. Example get
+# get 'fraud:transactions', 'user123#2026-06-16T10:15:23Z'
